@@ -540,56 +540,75 @@ a.card:hover .arrow { gap: 10px; }
 .notice strong { color: var(--ink); }
 .notice p:last-child { margin-bottom: 0; }
 
-/* ---------- CV Page ---------- */
+/* ---------- CV & Cover Letter Pages ---------- */
+/* Google's Jost subset misplaces the macron on ā ē ī ō ū ("Māori" shows as "Maōri").
+   The full Jost file (OFL, assets/fonts) draws them correctly, so it supplies only those letters.
+   ponytail: scoped to .cv-page; add 'Jost Macrons' to --sans in :root to fix every page. */
+@font-face {
+  font-family: 'Jost Macrons';
+  src: url('/assets/fonts/Jost-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-0101, U+0112-0113, U+012A-012B, U+014C-014D, U+016A-016B;
+}
+
+/* Same layout as the Word versions: name on top, the rest indented,
+   two-column blocks, capital headings in the accent colour. */
 .cv-page {
+  --sans: 'Jost Macrons', 'Jost', system-ui, -apple-system, sans-serif;
+  font-family: var(--sans);
   background: var(--bg-card);
-  border: 1px solid var(--line);
-  padding: 64px 60px;
+  border-left: 1px solid var(--accent-soft);
+  border-right: 1px solid var(--accent-soft);
+  padding: 56px 60px 64px;
   margin: 40px auto;
   max-width: 860px;
+  font-size: 0.96rem;
 }
-.cv-page h1 { font-size: 2.6rem; margin-bottom: 0.2em; }
-.cv-page .cv-contact {
-  color: var(--muted);
-  font-size: 0.88rem;
-  margin-bottom: 2.8em;
-  padding-bottom: 1.6em;
-  border-bottom: 1px solid var(--line);
+.cv-page h1 {
   font-family: var(--sans);
-  letter-spacing: 0.03em;
+  font-size: 2.3rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 1em;
 }
+.cv-body { padding-left: 48px; }
 .cv-page h2 {
   font-family: var(--sans);
-  font-size: 0.68rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
-  color: var(--ink);
-  font-weight: 700;
-  margin: 2.4em 0 1em;
-  padding-bottom: 0.5em;
-  border-bottom: 1.5px solid var(--ink);
+  color: var(--accent);
+  margin: 2.6em 0 1.2em;
 }
-.cv-page h2:first-of-type { margin-top: 0; }
+.cv-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.cv-cols h2 { margin-top: 0; }
+.cv-cols-end { margin-top: 2.6em; }
+.cv-lines { line-height: 1.65; }
+.cv-page a { overflow-wrap: anywhere; }
+.cv-page ul { margin: 0.5em 0; padding-left: 1.3em; }
+.cv-page li { margin-bottom: 0.3em; }
 
-.cv-entry { margin-bottom: 1.8em; }
-.cv-entry .entry-head {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 0.4em;
-}
-.cv-entry .entry-title { font-weight: 600; color: var(--ink); font-size: 1rem; }
-.cv-entry .entry-org { color: var(--ink-soft); font-style: italic; }
-.cv-entry .entry-date {
-  color: var(--muted);
-  font-size: 0.88rem;
-  font-variant-numeric: tabular-nums;
+.cv-entry { margin-bottom: 1.6em; }
+.cv-entry .entry-title {
   font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
 }
-.cv-entry p { margin: 0.4em 0; font-size: 0.96rem; }
-.cv-entry ul { margin: 0.5em 0; padding-left: 1.3em; }
-.cv-entry li { margin-bottom: 0.3em; font-size: 0.96rem; }
+.cv-entry .entry-title span { font-weight: 400; }
+.cv-entry .entry-date { color: var(--muted); }
+.cv-referees { margin-top: 2.4em; }
+.cv-signoff { margin: 0 0 0.4em; }
 
 /* ---------- About Page ---------- */
 .about-hero-inner {
@@ -889,7 +908,10 @@ a.card:hover .arrow { gap: 10px; }
   .text-with-photo { flex-direction: column; }
   .text-with-photo__figure { width: 100%; }
   .text-with-photo__figure img { height: 200px; }
-  .cv-page { padding: 36px 28px; }
+  .cv-page { padding: 36px 24px; }
+  .cv-page h1 { font-size: 1.8rem; }
+  .cv-body { padding-left: 0; }
+  .cv-cols { grid-template-columns: 1fr; gap: 1.6em; }
 }
 
 @media (max-width: 540px) {
