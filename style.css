@@ -6,6 +6,16 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap&subset=latin,latin-ext');
 
+/* Google's Jost subset misplaces the macron on ā ē ī ō ū ("Māori" shows as "Maōri").
+   The full Jost file (OFL, assets/fonts) draws them correctly, so it supplies only those letters. */
+@font-face {
+  font-family: 'Jost Macrons';
+  src: url('/assets/fonts/Jost-Variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0100-0101, U+0112-0113, U+012A-012B, U+014C-014D, U+016A-016B;
+}
+
 /* ---------- Design Tokens ---------- */
 :root {
   /* Ink — warm espresso, not cold navy */
@@ -40,7 +50,7 @@
 
   /* Typography */
   --serif: 'Cormorant Garamond', 'EB Garamond', Georgia, serif;
-  --sans:  'Jost', system-ui, -apple-system, sans-serif;
+  --sans:  'Jost Macrons', 'Jost', system-ui, -apple-system, sans-serif;
 
   /* Layout */
   --measure:           68ch;
@@ -541,22 +551,9 @@ a.card:hover .arrow { gap: 10px; }
 .notice p:last-child { margin-bottom: 0; }
 
 /* ---------- CV & Cover Letter Pages ---------- */
-/* Google's Jost subset misplaces the macron on ā ē ī ō ū ("Māori" shows as "Maōri").
-   The full Jost file (OFL, assets/fonts) draws them correctly, so it supplies only those letters.
-   ponytail: scoped to .cv-page; add 'Jost Macrons' to --sans in :root to fix every page. */
-@font-face {
-  font-family: 'Jost Macrons';
-  src: url('/assets/fonts/Jost-Variable.ttf') format('truetype');
-  font-weight: 100 900;
-  font-display: swap;
-  unicode-range: U+0100-0101, U+0112-0113, U+012A-012B, U+014C-014D, U+016A-016B;
-}
-
 /* Same layout as the Word versions: name on top, the rest indented,
    two-column blocks, capital headings in the accent colour. */
 .cv-page {
-  --sans: 'Jost Macrons', 'Jost', system-ui, -apple-system, sans-serif;
-  font-family: var(--sans);
   background: var(--bg-card);
   border-left: 1px solid var(--accent-soft);
   border-right: 1px solid var(--accent-soft);
